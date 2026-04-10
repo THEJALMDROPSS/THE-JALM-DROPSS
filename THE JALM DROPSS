@@ -1,0 +1,26 @@
+import { useState } from "react"; import { Card, CardContent } from "@/components/ui/card"; import { Button } from "@/components/ui/button"; import { Input } from "@/components/ui/input";
+
+const productsData = [ { id: 1, name: "Zapatillas Urban", price: "59€", category: "Zapatos", image: "https://via.placeholder.com/200" }, { id: 2, name: "Chaqueta Oversize", price: "89€", category: "Ropa", image: "https://via.placeholder.com/200" }, { id: 3, name: "Bolso Minimal", price: "45€", category: "Accesorios", image: "https://via.placeholder.com/200" }, { id: 4, name: "Botas Clásicas", price: "120€", category: "Zapatos", image: "https://via.placeholder.com/200" }, ];
+
+export default function Store() { const [search, setSearch] = useState(""); const [category, setCategory] = useState("Todos");
+
+const filteredProducts = productsData.filter((product) => { return ( (category === "Todos" || product.category === category) && product.name.toLowerCase().includes(search.toLowerCase()) ); });
+
+return ( <div className="p-6 bg-gray-50 min-h-screen"> <header className="flex flex-col md:flex-row justify-between items-center mb-6"> <h1 className="text-3xl font-bold">ModaDrops</h1> <div className="flex gap-2 mt-4 md:mt-0"> <Input placeholder="Buscar productos..." value={search} onChange={(e) => setSearch(e.target.value)} /> <select className="border rounded px-3" value={category} onChange={(e) => setCategory(e.target.value)} > <option>Todos</option> <option>Zapatos</option> <option>Ropa</option> <option>Accesorios</option> </select> </div> </header>
+
+<section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    {filteredProducts.map((product) => (
+      <Card key={product.id} className="rounded-2xl shadow hover:shadow-lg transition">
+        <CardContent className="p-4">
+          <img src={product.image} alt={product.name} className="rounded-xl mb-4" />
+          <h2 className="text-lg font-semibold">{product.name}</h2>
+          <p className="text-gray-500">{product.category}</p>
+          <p className="text-xl font-bold mt-2">{product.price}</p>
+          <Button className="mt-3 w-full">Comprar</Button>
+        </CardContent>
+      </Card>
+    ))}
+  </section>
+</div>
+
+); }
